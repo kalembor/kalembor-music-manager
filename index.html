@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kalembor Music Manager</title>
+
+<style>
+
+/* =========================================
+   COLORES GENERALES
+========================================= */
+
+:root {
+    --fondo: #000000;
+    --texto: #D4AF37;
+    --borde: #D4AF37;
+    --boton: #D4AF37;
+    --boton-texto: #000000;
+    --hover: #B8962E;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    padding: 20px;
+    margin: 0;
+}
+
+/* OLOR A PRIMAVERA */
+
+body[data-vista="primavera"] {
+    --fondo: #B22222;
+    --texto: #111111;
+    --borde: #75121B;
+    --boton: #75121B;
+    --boton-texto: #FFFFFF;
+    --hover: #981D29;
+}
+
+/* CANTANDO AL CORAZÓN */
+
+body[data-vista="corazon"] {
+    --fondo: #FCE4EC;
+    --texto: #000000;
+    --borde: #E8A1B5;
+    --boton: #E8A1B5;
+    --boton-texto: #000000;
+    --hover: #D9829D;
+}
+
+/* TRADUCTOR DE CARIÑO */
+
+body[data-vista="traductor"] {
+    --fondo: #06585A;
+    --texto: #FFFFFF;
+    --borde: #0B7775;
+    --boton: #0B7775;
+    --boton-texto: #FFFFFF;
+    --hover: #09918D;
+}
+
+/* SOY DE UN LUGAR */
+
+body[data-vista="soylugar"] {
+    --fondo: #0B4F78;
+    --texto: #FFFFFF;
+    --borde: #1479A8;
+    --boton: #1479A8;
+    --boton-texto: #FFFFFF;
+    --hover: #2196C9;
+}
+
+/* =========================================
+   BOTONES GENERALES
+========================================= */
+
+button {
+    background-color: var(--boton);
+    color: var(--boton-texto);
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--hover);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #4B9CFF;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+body > h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+#bannerInicio {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: block;
+}
+
+#bannerInicio:hover {
+    background: none;
+}
+
+#bannerInicio img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================================
+   PANTALLAS
+========================================= */
+
+.pantalla {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+/* =========================================
+   GALERÍA DISCOGRÁFICA
+========================================= */
+
+.galeria-discografia {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.tarjeta-album {
+    text-align: center;
+    min-width: 0;
+}
+
+.tarjeta-album img {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+.tarjeta-album p {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.boton-portada {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.boton-portada:hover {
+    background: transparent;
+    opacity: 0.85;
+}
+
+/* =========================================
+   FICHA DE LOS ÁLBUMES
+========================================= */
+
+.ficha-primavera {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+
+.portada-primavera img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    display: block;
+}
+
+.datos-primavera {
+    min-width: 0;
+}
+
+/* =========================================
+   REPRODUCTOR PERMANENTE
+========================================= */
+
+.reproductor-permanente {
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+#estado {
+    overflow-wrap: anywhere;
+}
+
+/* CONTROLES ALINEADOS A LA IZQUIERDA */
+
+.controles-audio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.controles-audio button {
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    margin: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ALEATORIO Y REPETICIÓN ACTIVADOS */
+
+#botonAleatorio[aria-pressed="true"],
+#botonRepetir[aria-pressed="true"] {
+    background-color: #008000 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #006400 !important;
+}
+
+#botonAleatorio[aria-pressed="true"]:hover,
+#botonRepetir[aria-pressed="true"]:hover {
+    background-color: #009900 !important;
+}
+
+/* BARRA DE PROGRESO */
+
+.linea-progreso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#barraProgreso {
+    width: 300px;
+    max-width: 60%;
+    min-width: 0;
+}
+
+/* VOLUMEN */
+
+.linea-volumen {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#controlVolumen {
+    width: 150px;
+    max-width: 60%;
+}
+
+/* =========================================
+   BUSCADORES
+========================================= */
+
+#buscarAlbum,
+#buscarCancion {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.contenedor-busqueda-canciones {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+}
+
+#resultadosCanciones {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 100;
+}
+
+#resultadosCanciones:empty {
+    display: none;
+}
+
+#resultadosCanciones .resultado {
+    padding: 10px;
+    border-bottom: 1px solid #CCCCCC;
+}
+
+#resultadosCanciones button {
+    background-color: #75121B;
+    color: #FFFFFF;
+    border-color: #75121B;
+}
+
+/* =========================================
+   SEPARADORES
+========================================= */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borde);
+}
+
+/* =========================================
+   CRÉDITOS
+========================================= */
+
+.creditos-primavera {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 20px;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.creditos-primavera > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.creditos-primavera img {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* LOGOTIPOS SEGÚN LA PANTALLA */
+
+body[data-vista="inicio"] .logo-oscuro {
+    display: none;
+}
+
+body:not([data-vista="inicio"]) .logo-claro {
+    display: none;
+}
+
+/* =========================================
+   KALEMBOR RADIO
+========================================= */
+
+#panelKalemborRadio {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background-color: #000000;
+    border: 1px solid #D4AF37;
+    border-radius: 10px;
+    color: #D4AF37;
+    text-align: center;
+    margin: 30px auto;
+}
+
+.foto-radio {
+    width: 35%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+.foto-radio img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.55;
+}
+
+.contenido-radio {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.contenido-radio h2 {
+    color: #D4AF37;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.contenido-radio button {
+    background-color: #D4AF37;
+    color: #000000;
+    border: 1px solid #D4AF37;
+}
+
+.contenido-radio button:hover {
+    background-color: #B8962E;
+}
+
+#cancionRadio {
+    color: #D4AF37;
+    font-weight: bold;
+}
+
+#estadoRadio.radio-activa {
+    color: #00CC66;
+}
+
+#estadoRadio.radio-detenida {
+    color: #FF3333;
+}
+
+/* =========================================
+   OTROS ELEMENTOS
+========================================= */
+
+#botonDiscografia {
+    display: none;
+}
+
+#panelBuscadorCanciones {
+    margin-top: 30px;
+}
+
+#creditosPrimavera {
+    margin-top: 30px;
+}
+
+/* =========================================
+   ADAPTACIÓN A MÓVILES
+========================================= */
+
+@media (max-width: 700px) {
+
+    /* ESTRUCTURA GENERAL */
+
+    body {
+        padding: 15px 10px;
+    }
+
+    body > h1 {
+        font-size: 23px;
+        line-height: 1.3;
+        margin-top: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .pantalla {
+        padding: 15px 10px;
+        margin-top: 20px;
+    }
+
+    /* GALERÍA DISCOGRÁFICA */
+
+    .galeria-discografia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .tarjeta-album img {
+        max-width: 180px;
+    }
+
+    .tarjeta-album p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    /* FICHAS DE ÁLBUMES */
+
+    .ficha-primavera {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .portada-primavera {
+        display: flex;
+        justify-content: center;
+    }
+
+    .portada-primavera img {
+        max-width: 260px;
+    }
+
+    .datos-primavera {
+        text-align: center;
+    }
+
+    .datos-primavera h1 {
+        font-size: 24px;
+    }
+
+    .datos-primavera p {
+        line-height: 1.6;
+    }
+
+    /* REPRODUCTOR */
+
+    .reproductor-permanente {
+        padding: 15px 10px;
+    }
+
+    .reproductor-permanente h2 {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .controles-audio {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .controles-audio button {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: 44px;
+        height: 40px;
+        padding: 0;
+        margin: 0;
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* PROGRESO */
+
+    .linea-progreso {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    #barraProgreso {
+        flex: 1;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .linea-progreso span {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* VOLUMEN */
+
+    .linea-volumen {
+        justify-content: center;
+    }
+
+    #controlVolumen {
+        width: 150px;
+        max-width: 65%;
+    }
+
+    /* LISTAS DE CANCIONES */
+
+    .fila-cancion {
+        gap: 8px;
+    }
+
+    .informacion-cancion {
+        align-items: flex-start;
+    }
+
+    .informacion-cancion button {
+        min-width: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
+    }
+
+    .titulo-cancion {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .contadores-cancion {
+        font-size: 13px;
+    }
+
+    /* BUSCADORES */
+
+    #buscarAlbum,
+    #buscarCancion {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    /* KALEMBOR RADIO */
+
+    #panelKalemborRadio {
+        flex-direction: column;
+    }
+
+    .foto-radio {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .foto-radio img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: cover;
+    }
+
+    .contenido-radio {
+        padding: 20px 12px;
+    }
+
+    .contenido-radio h2 {
+        font-size: 23px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .contenido-radio p {
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+    }
+
+    .contenido-radio button {
+        min-height: 44px;
+        padding: 10px 12px;
+    }
+
+    /* CRÉDITOS */
+
+    .creditos-primavera {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px 5px;
+    }
+
+    .creditos-primavera > div {
+        flex: 1 1 120px;
+    }
+
+    .creditos-primavera p {
+        font-size: 12px;
+    }
+
+    .creditos-primavera img {
+        width: 100px;
+    }
+
+}
+
+/* =========================================
+   CONTADORES INDIVIDUALES DE CANCIONES
+========================================= */
+
+/* FILA DE CADA CANCIÓN */
+
+.fila-cancion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+/* BOTÓN Y TÍTULO */
+
+.informacion-cancion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* TÍTULO DE LA CANCIÓN */
+
+.titulo-cancion {
+    overflow-wrap: anywhere;
+}
+
+/* CONTADORES */
+
+.contadores-cancion {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 700px) {
+
+    .fila-cancion {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .informacion-cancion {
+        width: 100%;
+    }
+
+    .contadores-cancion {
+        margin-left: 58px;
+        justify-content: flex-start;
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body data-vista="inicio">
+
+<!-- =====================================
+     BANNER PRINCIPAL
+===================================== -->
+
+<button
+    id="bannerInicio"
+    type="button"
+    onclick="mostrarInicio()"
+    title="Volver a la discografía">
+
+    <img
+        src="../Recursos/Banner/banner.png"
+        alt="Banner Kalembor">
+
+</button>
+
+<h1>Kalembor Music Manager</h1>
+
+<!-- =====================================
+     REPRODUCTOR PERMANENTE
+===================================== -->
+
+<div id="ubicacionReproductorInicio"></div>
+
+<div id="reproductorUnico" class="reproductor-permanente">
+
+    <h2>🎧 Reproductor Kalembor</h2>
+
+    <p><strong>Reproduciendo:</strong></p>
+
+    <p id="estado">Ninguna canción seleccionada</p>
+
+    <div class="controles-audio">
+
+        <button type="button"
+                onclick="anteriorCancion()">⏮</button>
+
+        <button type="button"
+                onclick="reproducir()">▶</button>
+
+        <button type="button"
+                onclick="pausar()">⏸</button>
+
+        <button type="button"
+                onclick="detener()">⏹</button>
+
+        <button type="button"
+                onclick="siguienteCancion()">⏭</button>
+
+        <button
+            type="button"
+            id="botonAleatorio"
+            onclick="alternarAleatorio()"
+            aria-pressed="false"
+            title="Activar reproducción aleatoria">🔀</button>
+
+        <button
+            type="button"
+            id="botonRepetir"
+            onclick="alternarRepeticion()"
+            aria-pressed="false"
+            title="Activar repetición del álbum">🔁</button>
+
+    </div>
+
+    <p class="linea-progreso">
+
+        <span id="tiempoActual">00:00</span>
+
+        <input
+            type="range"
+            id="barraProgreso"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Progreso de canción">
+
+        <span id="duracionTotal">00:00</span>
+
+    </p>
+
+    <p class="linea-volumen">
+
+        <button
+            type="button"
+            id="botonSilencio"
+            onclick="alternarSilencio()">🔊</button>
+
+        <input
+            type="range"
+            id="controlVolumen"
+            min="0"
+            max="100"
+            value="80"
+            aria-label="Volumen">
+
+    </p>
+
+    <audio id="audio"></audio>
+
+</div>
+
+<button
+    type="button"
+    id="botonDiscografia"
+    onclick="mostrarInicio()">
+
+    🏠 Discografía
+
+</button>
+
+<!-- =====================================
+     DISCOGRAFÍA PRINCIPAL
+===================================== -->
+
+<div id="inicio" class="pantalla">
+
+    <h2>📀 Discografía Oficial de Kalembor</h2>
+
+    <h3>🔍 Buscar álbum</h3>
+
+    <input
+        type="text"
+        id="buscarAlbum"
+        placeholder="Escriba el nombre del álbum"
+        oninput="buscarAlbumes()">
+
+    <div class="galeria-discografia">
+
+        <!-- OLOR A PRIMAVERA -->
+
+        <div class="tarjeta-album">
+
+            <button
+                class="boton-portada"
+                type="button"
+                onclick="mostrarAlbum()">
+
+                <img
+                    src="imagenes/1985 - Olor a Primavera/portada.png"
+                    alt="1985 - Olor a Primavera">
+
+            </button>
+
+            <p>1985 - Olor a Primavera</p>
+
+        </div>
+
+        <!-- CANTANDO AL CORAZÓN -->
+
+        <div class="tarjeta-album">
+
+            <button
+                class="boton-portada"
+                type="button"
+                onclick="mostrarAlbumCorazon()">
+
+                <img
+                    src="imagenes/1989 - Cantando al Corazón/portada.png"
+                    alt="1989 - Cantando al Corazón">
+
+            </button>
+
+            <p>1989 - Cantando al Corazón</p>
+
+        </div>
+
+        <!-- TRADUCTOR DE CARIÑO -->
+
+        <div class="tarjeta-album">
+
+            <button
+                class="boton-portada"
+                type="button"
+                onclick="mostrarAlbumTraductor()">
+
+                <img
+                    src="imagenes/1994 - Traductor de Cariño/portada.png"
+                    alt="1994 - Traductor de Cariño">
+
+            </button>
+
+            <p>1994 - Traductor de Cariño</p>
+
+        </div>
+
+        <!-- SOY DE UN LUGAR -->
+
+        <div class="tarjeta-album">
+
+            <button
+                class="boton-portada"
+                type="button"
+                onclick="mostrarAlbumSoyLugar()">
+
+                <img
+                    src="imagenes/1998 - Soy de un Lugar/portada.png"
+                    alt="1998 - Soy de un Lugar">
+
+            </button>
+
+            <p>1998 - Soy de un Lugar</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     BUSCADOR DE CANCIONES
+===================================== -->
+
+<div id="panelBuscadorCanciones" class="pantalla">
+
+    <h2>🎵 Buscar canción</h2>
+
+    <div class="contenedor-busqueda-canciones">
+
+        <input
+            type="text"
+            id="buscarCancion"
+            placeholder="Escriba el nombre de la canción"
+            oninput="buscarCanciones()">
+
+        <div id="resultadosCanciones"></div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     KALEMBOR RADIO
+===================================== -->
+
+<div id="panelKalemborRadio" class="pantalla">
+
+    <div class="foto-radio">
+
+        <img
+            src="imagenes/foto para kalembor radio/foto estudio.png"
+            alt="Fotografía del estudio de grabación">
+
+    </div>
+
+    <div class="contenido-radio">
+
+        <h2>📻 Kalembor Radio</h2>
+
+        <p>Tu música, sin interrupciones.</p>
+
+        <p id="estadoRadio" class="radio-detenida">
+            Radio detenida
+        </p>
+
+        <p id="cancionRadio">
+            Ninguna canción en emisión
+        </p>
+
+        <p id="proximaCancionRadio">
+            ⏭ Próxima canción: pendiente de iniciar emisión
+        </p>
+
+        <p id="contadorRadio">
+            🎵 Canciones emitidas: 0
+        </p>
+
+        <button
+            type="button"
+            onclick="iniciarRadio()">
+            ▶ Iniciar emisión
+        </button>
+
+        <button
+            type="button"
+            onclick="detenerRadio()">
+            ⏹ Detener emisión
+        </button>
+
+        <audio id="audioRadio"></audio>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     1985 - OLOR A PRIMAVERA
+===================================== -->
+
+<div id="album" class="pantalla" style="display:none;">
+
+    <div id="ubicacionReproductorPrimavera"></div>
+
+    <div class="ficha-primavera">
+
+        <div class="portada-primavera">
+
+            <img
+                src="imagenes/1985 - Olor a Primavera/portada.png"
+                alt="Portada de Olor a Primavera">
+
+        </div>
+
+        <div class="datos-primavera">
+
+            <h1>1985 - Olor a Primavera</h1>
+
+            <p>Kalembor</p>
+
+            <p><strong>Año:</strong> 1985</p>
+
+            <p><strong>Género:</strong> Rumbas, sevillanas</p>
+
+            <p><strong>Productora:</strong> Ansire Producciones</p>
+
+            <p><strong>Sello discográfico:</strong> Saltés Records</p>
+
+            <p>
+                <strong>Descripción:</strong>
+                Álbum de rumbas y sevillanas de Kalembor.
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>🎵 Canciones</h2>
+
+    <div id="listaCancionesPrimavera"></div>
+
+</div>
+
+<!-- =====================================
+     1989 - CANTANDO AL CORAZÓN
+===================================== -->
+
+<div id="albumCorazon" class="pantalla" style="display:none;">
+
+    <div id="ubicacionReproductorCorazon"></div>
+
+    <div class="ficha-primavera">
+
+        <div class="portada-primavera">
+
+            <img
+                src="imagenes/1989 - Cantando al Corazón/portada.png"
+                alt="Portada de Cantando al Corazón">
+
+        </div>
+
+        <div class="datos-primavera">
+
+            <h1>1989 - Cantando al Corazón</h1>
+
+            <p>Kalembor</p>
+
+            <p><strong>Año:</strong> 1989</p>
+
+            <p>
+                <strong>Género:</strong>
+                Rumbas, sevillanas, rock andaluz,
+                villancico flamenco, nana y canción ligera.
+            </p>
+
+            <p><strong>Productora:</strong> Ansire Producciones</p>
+
+            <p><strong>Sello discográfico:</strong> Saltés Records</p>
+
+            <p><strong>Autor:</strong> Juan Carlos Silvera Piñeiro</p>
+
+            <p><strong>Descripción:</strong></p>
+
+            <p>
+                Cantando al Corazón reúne doce composiciones
+                que recorren diferentes emociones y estilos musicales.
+                El amor, los recuerdos, las ilusiones y la juventud
+                sirven de inspiración a un repertorio en el que
+                conviven rumbas, sevillanas, una nana,
+                un villancico flamenco, una canción ligera
+                y el rock andaluz.
+            </p>
+
+            <p>
+                Desde el romanticismo de Dueño de tus Besos
+                y Promesas Rotas hasta la ternura de Pequeñita Rocío,
+                una nana dedicada a Rocío Silvera Garrido,
+                su primera sobrina, el álbum propone un recorrido
+                musical variado, con referencias a las raíces
+                andaluzas y a la sensibilidad de la canción popular.
+            </p>
+
+            <p>
+                Una colección de canciones que refleja
+                la diversidad musical de Kalembor y su manera
+                personal de acercarse a los sentimientos
+                a través de la música.
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>🎵 Canciones</h2>
+
+    <div id="listaCancionesCorazon"></div>
+
+</div>
+
+<!-- =====================================
+     1994 - TRADUCTOR DE CARIÑO
+===================================== -->
+
+<div id="albumTraductor" class="pantalla" style="display:none;">
+
+    <div id="ubicacionReproductorTraductor"></div>
+
+    <div class="ficha-primavera">
+
+        <div class="portada-primavera">
+
+            <img
+                src="imagenes/1994 - Traductor de Cariño/portada.png"
+                alt="Portada de Traductor de Cariño">
+
+        </div>
+
+        <div class="datos-primavera">
+
+            <h1>1994 - Traductor de Cariño</h1>
+
+            <p>Kalembor</p>
+
+            <p><strong>Año:</strong> 1994</p>
+
+            <p>
+                <strong>Género:</strong>
+                Rumbas, sevillanas, bolero,
+                canción ligera, plegaria y campanilleros.
+            </p>
+
+            <p><strong>Productora:</strong> Ansire Producciones</p>
+
+            <p><strong>Sello discográfico:</strong> Saltés Records</p>
+
+            <p><strong>Autor:</strong> Juan Carlos Silvera Piñeiro</p>
+
+            <p><strong>Descripción:</strong></p>
+
+            <p>
+                Traductor de Cariño reúne doce composiciones
+                en las que los sentimientos y las raíces
+                musicales andaluzas encuentran diferentes
+                formas de expresión. El amor, la traición,
+                los recuerdos y las emociones personales
+                inspiran un repertorio que combina rumbas,
+                sevillanas, bolero, canción ligera,
+                plegaria y campanilleros.
+            </p>
+
+            <p>
+                Desde el desengaño sentimental de Tu Traición
+                y Amor Encubierto hasta la sensibilidad
+                de Traductor de Cariño, el álbum propone
+                un recorrido por distintas maneras
+                de entender y expresar el amor.
+            </p>
+
+            <p>
+                Las raíces andaluzas también ocupan
+                un lugar destacado, con canciones como
+                Huelva Flamenca, Málaga y Plegaria
+                a la Virgen de la Cinta, que aportan
+                referencias musicales y culturales
+                vinculadas a Andalucía.
+            </p>
+
+            <p>
+                Una colección de canciones que combina
+                romanticismo, tradición y diversidad musical,
+                reflejando la personalidad artística de Kalembor.
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>🎵 Canciones</h2>
+
+    <div id="listaCancionesTraductor"></div>
+
+</div>
+
+<!-- =====================================
+     1998 - SOY DE UN LUGAR
+===================================== -->
+
+<div id="albumSoyLugar" class="pantalla" style="display:none;">
+
+    <div id="ubicacionReproductorSoyLugar"></div>
+
+    <div class="ficha-primavera">
+
+        <div class="portada-primavera">
+
+            <img
+                src="imagenes/1998 - Soy de un Lugar/portada.png"
+                alt="Portada de Soy de un Lugar">
+
+        </div>
+
+<div class="datos-primavera">
+
+    <h1>1998 - Soy de un Lugar</h1>
+
+    <p>Kalembor</p>
+
+    <p><strong>Año:</strong> 1998</p>
+
+    <p>
+        <strong>Género:</strong>
+        Rumbas, sevillanas, fandangos de Huelva,
+        plegaria y villancico.
+    </p>
+
+    <p><strong>Productora:</strong> Ansire Producciones</p>
+
+    <p><strong>Sello discográfico:</strong> Saltés Records</p>
+
+    <p><strong>Autor:</strong> Juan Carlos Silvera Piñeiro</p>
+
+    <p><strong>Descripción:</strong></p>
+
+    <p>
+        Soy de un Lugar reúne doce composiciones que recorren
+        los sentimientos, los recuerdos y el vínculo con la tierra.
+        A través de rumbas, fandangos de Huelva, una plegaria,
+        sevillanas y un villancico, Kalembor presenta un repertorio
+        que combina la expresión personal con sus raíces
+        musicales andaluzas.
+    </p>
+
+    <p>
+        Canciones como Bajo el Sol de Andalucía, Jaén,
+        A Mi Huelva y El Rompido aportan al álbum una marcada
+        identidad territorial, mientras que Recordando,
+        No Soy Tu Perdón, Dueño de Tus Besos y Y Ahora
+        introducen una vertiente más sentimental.
+    </p>
+
+    <p>
+        La espiritualidad también encuentra su espacio
+        en Virgen del Carmen, junto a las referencias festivas
+        y tradicionales de Navidad, Navidad
+        y Como un Peregrino Más.
+    </p>
+
+    <p>
+        Una colección musical en la que conviven los sentimientos,
+        las tradiciones y el orgullo de pertenecer a una tierra,
+        dando sentido al título que identifica este trabajo:
+        Soy de un Lugar.
+    </p>
+
+</div>
+
+    </div>
+
+    <hr>
+
+    <h2>🎵 Canciones</h2>
+
+    <div id="listaCancionesSoyLugar"></div>
+
+</div>
+
+<!-- =====================================
+     CRÉDITOS GENERALES
+===================================== -->
+
+<div id="creditosPrimavera" class="pantalla">
+
+    <div class="creditos-primavera">
+
+        <div>
+
+            <p>℗ Saltés Records</p>
+
+            <img
+                class="logo-oscuro"
+                src="../Recursos/Logotipos/SALTÉS NEGRO.png"
+                alt="Saltés Records">
+
+            <img
+                class="logo-claro"
+                src="../Recursos/Logotipos/SALTÉS BLANCO.png"
+                alt="Saltés Records">
+
+        </div>
+
+        <div>
+
+            <p>℗ Ansire Producciones</p>
+
+            <img
+                class="logo-oscuro"
+                src="../Recursos/Logotipos/ANSIRE NEGRO.png"
+                alt="Ansire Producciones">
+
+            <img
+                class="logo-claro"
+                src="../Recursos/Logotipos/ANSIRE BLANCO.png"
+                alt="Ansire Producciones">
+
+        </div>
+
+        <div>
+
+            <p>© Juan Carlos Silvera Piñeiro</p>
+
+            <img
+                src="../Recursos/Logotipos/KALEMBOR.png"
+                alt="Kalembor">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+"use strict";
+
+/* =====================================
+   ELEMENTOS DE AUDIO
+===================================== */
+
+const audio = document.getElementById("audio");
+
+const audioRadio = document.getElementById("audioRadio");
+
+/* =====================================
+   CANCIONES DE OLOR A PRIMAVERA
+===================================== */
+
+const cancionesPrimavera = [
+
+"01 - HUELVA SE VISTE DE GITANA (Sevillanas)",
+"02 - VOY BUSCANDO UNA PALOMA (Fandangos de Huelva)",
+"03 - EL CORTIJO (Sevillanas)",
+"04 - SEVILLA (Rumba)",
+"05 - AY QUE ALEGRÍA (Sevillanas)",
+"06 - ROCÍO PASTORA Y REINA, BLANCA PALOMA (Sevillanas)",
+"07 - COMO UN PEREGRINO MÁS (Sevillanas)",
+"08 - CAMBIARÉ (Rumba)",
+"09 - POR MI VIRGEN DEL ROCÍO (Sevillanas)",
+"10 - LA PRIMAVERA (Sevillanas)",
+"11 - QUISIERA SER ROCIERO (Sevillanas)",
+"12 - EMIGRANTE (Sevillanas)"
+
+];
+
+/* =====================================
+   CANCIONES DE CANTANDO AL CORAZÓN
+===================================== */
+
+const cancionesCorazon = [
+
+"01 - DUEÑO DE TUS BESOS (Rumba)",
+"02 - PROMESAS ROTAS (Sevillanas)",
+"03 - NAVIDAD EN EL ROCÍO (Villancico Flamenco)",
+"04 - MI CHIQUILLO ENAMORADO (Sevillanas)",
+"05 - CÓRDOBA (Rock Andaluz)",
+"06 - DÍSELO (Sevillanas)",
+"07 - TIEMPO AL TIEMPO (Rumba)",
+"08 - PESCADOR DE SUEÑOS (Sevillanas)",
+"09 - PEQUEÑITA ROCÍO (Nana)",
+"10 - EL ASILO (Sevillanas)",
+"11 - EL PRIMER BESO (Canción Ligera)",
+"12 - YOLANDA (Rumba)"
+
+];
+
+/* =====================================
+   CANCIONES DE TRADUCTOR DE CARIÑO
+===================================== */
+
+const cancionesTraductor = [
+
+"01 - TU TRAICIÓN (Bolero)",
+"02 - AMOR ENCUBIERTO (Rumba)",
+"03 - HUELVA FLAMENCA (Rumba a toques por Huelva)",
+"04 - TU BODA (Rumba)",
+"05 - TRADUCTOR DE CARIÑO (Canción Ligera)",
+"06 - ROCÍO, PASTORA Y REINA, BLANCA PALOMA (Sevillanas)",
+"07 - RECUERDOS DEL VERANO (Rumba)",
+"08 - PLEGARIA A LA VIRGEN DE LA CINTA (Plegaria)",
+"09 - EL AMOR (Sevillanas)",
+"10 - MÁLAGA (Rumba)",
+"11 - ESA FOTO ME ENSEÑÓ QUIÉN ERAS (Rumba)",
+"12 - NOCHEBUENA (Campanilleros)"
+
+];
+
+/* =====================================
+   CANCIONES DE SOY DE UN LUGAR
+===================================== */
+
+const cancionesSoyLugar = [
+
+"01 - RECORDANDO (Rumba)",
+"02 - VIRGEN DEL CARMEN (Plegaria)",
+"03 - BAJO EL SOL DE ANDALUCÍA (Rumba)",
+"04 - JAÉN (Rumba)",
+"05 - COMO UN PEREGRINO MÁS (Sevillanas)",
+"06 - NO SOY TU PERDÓN (Rumba)",
+"07 - DUEÑO DE TUS BESOS (Rumba)",
+"08 - SOY DE UN LUGAR (Rumba)",
+"09 - A MI HUELVA (Fandangos de Huelva)",
+"10 - Y AHORA (Rumba)",
+"11 - NAVIDAD, NAVIDAD (Villancico)",
+"12 - EL ROMPIDO (Rumba)"
+
+];
+
+/* =====================================
+   CATÁLOGO GENERAL
+===================================== */
+
+const albumes = {
+
+    primavera: {
+
+        nombre: "1985 - Olor a Primavera",
+
+        carpeta: "audios/1985 - Olor a Primavera/",
+
+        canciones: cancionesPrimavera,
+
+        pantalla: "album",
+
+        ubicacion: "ubicacionReproductorPrimavera"
+
+    },
+
+    corazon: {
+
+        nombre: "1989 - Cantando al Corazón",
+
+        carpeta: "audios/1989 - Cantando al Corazón/",
+
+        canciones: cancionesCorazon,
+
+        pantalla: "albumCorazon",
+
+        ubicacion: "ubicacionReproductorCorazon"
+
+    },
+
+    traductor: {
+
+        nombre: "1994 - Traductor de Cariño",
+
+        carpeta: "audios/1994 - Traductor de Cariño/",
+
+        canciones: cancionesTraductor,
+
+        pantalla: "albumTraductor",
+
+        ubicacion: "ubicacionReproductorTraductor"
+
+    },
+
+    soylugar: {
+
+        nombre: "1998 - Soy de un Lugar",
+
+        carpeta: "audios/1998 - Soy de un Lugar/",
+
+        canciones: cancionesSoyLugar,
+
+        pantalla: "albumSoyLugar",
+
+        ubicacion: "ubicacionReproductorSoyLugar"
+
+    }
+
+};
+
+/* =====================================
+   DURACIONES DE LAS CANCIONES
+===================================== */
+
+const duracionesCanciones = {};
+
+function claveDuracion(album, indice){
+
+    return album + "_" + indice;
+
+}
+
+function obtenerDuracionGuardada(album, indice){
+
+    const clave = claveDuracion(album, indice);
+
+    return duracionesCanciones[clave] ?? null;
+
+}
+
+function guardarDuracion(album, indice, duracion){
+
+    if(!Number.isFinite(duracion) || duracion <= 0){
+        return;
+    }
+
+    const clave = claveDuracion(album, indice);
+
+    duracionesCanciones[clave] = duracion;
+
+    actualizarContadoresIndividuales();
+
+}
+
+/* =====================================
+   VARIABLES DEL REPRODUCTOR
+===================================== */
+
+let albumActual = "primavera";
+
+let albumDeLaPista = "primavera";
+
+let pistaActual = -1;
+
+let stopPendiente = false;
+
+let modoAleatorio = false;
+
+let repetirAlbum = false;
+
+/* HISTORIAL ALEATORIO */
+
+let cancionesPendientes = [];
+
+let albumCicloAleatorio = null;
+
+let historialAleatorio = [];
+
+let posicionHistorialAleatorio = -1;
+
+let seleccionAutomatica = false;
+
+/* =====================================
+   CONTROLES Y CONTADORES
+===================================== */
+
+const estado = document.getElementById("estado");
+
+const barraProgreso = document.getElementById("barraProgreso");
+
+const tiempoActual = document.getElementById("tiempoActual");
+
+const duracionTotal = document.getElementById("duracionTotal");
+
+const controlVolumen = document.getElementById("controlVolumen");
+
+const botonSilencio = document.getElementById("botonSilencio");
+
+/* =====================================
+   FORMATEAR TIEMPO
+===================================== */
+
+function formatearTiempo(segundos){
+
+    if(!Number.isFinite(segundos) || segundos < 0){
+        return "00:00";
+    }
+
+    const minutos = Math.floor(segundos / 60);
+
+    const seg = Math.floor(segundos % 60);
+
+    return String(minutos).padStart(2,"0") + ":" +
+           String(seg).padStart(2,"0");
+
+}
+
+/* =====================================
+   MOVER EL REPRODUCTOR
+===================================== */
+
+function moverReproductor(destino){
+
+    const ubicacion = document.getElementById(destino);
+
+    const reproductor = document.getElementById("reproductorUnico");
+
+    if(ubicacion && reproductor){
+
+        ubicacion.appendChild(reproductor);
+
+    }
+
+}
+
+/* =====================================
+   NAVEGACIÓN ENTRE PANTALLAS
+===================================== */
+
+function mostrarVista(clave){
+
+    const esInicio = clave === "inicio";
+
+    document.getElementById("inicio").style.display =
+        esInicio ? "block" : "none";
+
+    document.getElementById("panelBuscadorCanciones").style.display =
+        esInicio ? "block" : "none";
+
+    document.getElementById("panelKalemborRadio").style.display =
+        esInicio ? "flex" : "none";
+
+    document.getElementById("botonDiscografia").style.display =
+        esInicio ? "none" : "inline-block";
+
+    Object.entries(albumes).forEach(function(entrada){
+
+        const id = entrada[0];
+
+        const datos = entrada[1];
+
+        document.getElementById(datos.pantalla).style.display =
+            id === clave ? "block" : "none";
+
+    });
+
+    document.body.dataset.vista = clave;
+
+    if(esInicio){
+
+        moverReproductor("ubicacionReproductorInicio");
+
+    }else{
+
+        albumActual = clave;
+
+        moverReproductor(albumes[clave].ubicacion);
+
+    }
+
+}
+
+function mostrarInicio(){
+
+    mostrarVista("inicio");
+
+}
+
+function mostrarAlbum(){
+
+    mostrarVista("primavera");
+
+}
+
+function mostrarAlbumCorazon(){
+
+    mostrarVista("corazon");
+
+}
+
+function mostrarAlbumTraductor(){
+
+    mostrarVista("traductor");
+
+}
+
+function mostrarAlbumSoyLugar(){
+
+    mostrarVista("soylugar");
+
+}
+
+/* =====================================
+   ACTUALIZAR BOTONES DE CANCIONES
+===================================== */
+
+function actualizarBotonesCancion(){
+
+    document.querySelectorAll(".boton-cancion").forEach(function(boton){
+
+        const mismoAlbum =
+            boton.dataset.album === albumDeLaPista;
+
+        const mismaCancion =
+            Number(boton.dataset.indice) === pistaActual;
+
+        if(mismoAlbum && mismaCancion && !audio.paused && !audio.ended){
+
+            boton.textContent = "⏸";
+
+        }else{
+
+            boton.textContent = "▶";
+
+        }
+
+    });
+
+}
+
+/* =====================================
+   MOSTRAR LISTAS DE CANCIONES
+===================================== */
+
+function mostrarLista(clave){
+
+    const datos = albumes[clave];
+
+    const nombresListas = {
+
+        primavera: "listaCancionesPrimavera",
+
+        corazon: "listaCancionesCorazon",
+
+        traductor: "listaCancionesTraductor",
+
+        soylugar: "listaCancionesSoyLugar"
+
+    };
+
+    const lista = document.getElementById(nombresListas[clave]);
+
+    lista.replaceChildren();
+
+    datos.canciones.forEach(function(titulo, indice){
+
+        /* FILA COMPLETA */
+
+        const fila = document.createElement("div");
+
+        fila.className = "fila-cancion";
+
+        /* BOTÓN Y TÍTULO */
+
+        const informacion = document.createElement("div");
+
+        informacion.className = "informacion-cancion";
+
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+
+        boton.className = "boton-cancion";
+
+        boton.dataset.album = clave;
+
+        boton.dataset.indice = indice;
+
+        boton.textContent = "▶";
+
+        boton.addEventListener("click", function(){
+
+            seleccionarCancion(indice, clave);
+
+        });
+
+        const nombre = document.createElement("span");
+
+        nombre.className = "titulo-cancion";
+
+        nombre.textContent = titulo;
+
+        informacion.appendChild(boton);
+
+        informacion.appendChild(nombre);
+
+        /* CONTADORES INDIVIDUALES */
+
+        const contadores = document.createElement("div");
+
+        contadores.className = "contadores-cancion";
+
+        contadores.dataset.album = clave;
+
+        contadores.dataset.indice = indice;
+
+        const transcurrido = document.createElement("span");
+
+        transcurrido.className = "tiempo-cancion";
+
+        transcurrido.textContent = "00:00";
+
+        const separador = document.createElement("span");
+
+        separador.textContent = " / ";
+
+        const duracion = document.createElement("span");
+
+        duracion.className = "duracion-cancion";
+
+        duracion.textContent = "00:00";
+
+        contadores.appendChild(transcurrido);
+
+        contadores.appendChild(separador);
+
+        contadores.appendChild(duracion);
+
+        /* CONSTRUIR LA FILA */
+
+        fila.appendChild(informacion);
+
+        fila.appendChild(contadores);
+
+        lista.appendChild(fila);
+
+        lista.appendChild(document.createElement("hr"));
+
+    });
+
+}
+
+/* =====================================
+   MEZCLAR CANCIONES
+===================================== */
+
+function mezclar(array){
+
+    for(let i = array.length - 1; i > 0; i--){
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] = [array[j], array[i]];
+
+    }
+
+    return array;
+
+}
+
+/* =====================================
+   CREAR CICLO ALEATORIO
+===================================== */
+
+function crearCicloAleatorio(cantidad, indiceActual){
+
+    cancionesPendientes = mezclar(
+
+        Array.from(
+            {length: cantidad},
+            function(_, i){
+                return i;
+            }
+        ).filter(function(i){
+            return i !== indiceActual;
+        })
+
+    );
+
+}
+
+/* =====================================
+   REGISTRAR HISTORIAL ALEATORIO
+===================================== */
+
+function registrarCancionAleatoria(indice){
+
+    if(!modoAleatorio){
+        return;
+    }
+
+    if(posicionHistorialAleatorio < historialAleatorio.length - 1){
+
+        historialAleatorio =
+            historialAleatorio.slice(0, posicionHistorialAleatorio + 1);
+
+    }
+
+    historialAleatorio.push(indice);
+
+    posicionHistorialAleatorio = historialAleatorio.length - 1;
+
+}
+
+/* =====================================
+   REGISTRAR SELECCIÓN MANUAL
+===================================== */
+
+function registrarSeleccionManual(indice, album){
+
+    if(!modoAleatorio || seleccionAutomatica){
+        return;
+    }
+
+    const datos = albumes[album];
+
+    if(albumCicloAleatorio !== album){
+
+        albumCicloAleatorio = album;
+
+        crearCicloAleatorio(datos.canciones.length, indice);
+
+        historialAleatorio = [];
+
+        posicionHistorialAleatorio = -1;
+
+    }
+
+    cancionesPendientes = cancionesPendientes.filter(function(numero){
+
+        return numero !== indice;
+
+    });
+
+    registrarCancionAleatoria(indice);
+
+}
+
+/* =====================================
+   SELECCIÓN DESDE CONTROLES
+===================================== */
+
+function seleccionarDesdeControles(seleccionar, indice){
+
+    seleccionAutomatica = true;
+
+    try{
+
+        seleccionar(indice);
+
+    }finally{
+
+        seleccionAutomatica = false;
+
+    }
+
+}
+
+/* =====================================
+   SELECCIONAR Y REPRODUCIR CANCIÓN
+===================================== */
+
+function seleccionarCancion(indice, clave){
+
+    const datos = albumes[clave];
+
+    if(
+        !datos ||
+        !Number.isInteger(indice) ||
+        indice < 0 ||
+        indice >= datos.canciones.length
+    ){
+        return;
+    }
+
+    stopPendiente = false;
+
+    registrarSeleccionManual(indice, clave);
+
+    const titulo = datos.canciones[indice];
+
+    /* SI ES LA MISMA CANCIÓN, PAUSAR */
+
+    if(
+        pistaActual === indice &&
+        albumDeLaPista === clave &&
+        !audio.paused
+    ){
+
+        audio.pause();
+
+        return;
+
+    }
+
+    /* CAMBIAR ARCHIVO SI ES NECESARIO */
+
+    if(
+        pistaActual !== indice ||
+        albumDeLaPista !== clave ||
+        !audio.hasAttribute("src")
+    ){
+
+        audio.pause();
+
+        audio.src = datos.carpeta + titulo + ".mp3";
+
+        pistaActual = indice;
+
+        albumDeLaPista = clave;
+
+        tiempoActual.textContent = "00:00";
+
+        duracionTotal.textContent = "00:00";
+
+        barraProgreso.value = 0;
+
+    }
+
+    estado.textContent = "Reproduciendo: " + titulo;
+
+    audio.play().catch(function(error){
+
+        estado.textContent =
+            "No se ha podido iniciar la reproducción.";
+
+        console.error(error);
+
+    });
+
+}
+
+/* FUNCIONES INDIVIDUALES DE LOS ÁLBUMES */
+
+function seleccionarCancionPrimavera(indice){
+
+    seleccionarCancion(indice, "primavera");
+
+}
+
+function seleccionarCancionCorazon(indice){
+
+    seleccionarCancion(indice, "corazon");
+
+}
+
+function seleccionarCancionTraductor(indice){
+
+    seleccionarCancion(indice, "traductor");
+
+}
+
+function seleccionarCancionSoyLugar(indice){
+
+    seleccionarCancion(indice, "soylugar");
+
+}
+
+/* =====================================
+   PLAY
+===================================== */
+
+function reproducir(){
+
+    const clave =
+        pistaActual === -1 ? albumActual : albumDeLaPista;
+
+    const datos = albumes[clave];
+
+    if(pistaActual === -1){
+
+        if(datos.canciones.length > 0){
+
+            seleccionarCancion(0, clave);
+
+        }
+
+        return;
+
+    }
+
+    stopPendiente = false;
+
+    estado.textContent =
+        "Reproduciendo: " + datos.canciones[pistaActual];
+
+    audio.play().catch(function(error){
+
+        console.error(error);
+
+    });
+
+}
+
+/* =====================================
+   PAUSA
+===================================== */
+
+function pausar(){
+
+    audio.pause();
+
+}
+
+/* =====================================
+   STOP Y DOBLE STOP
+===================================== */
+
+function detener(){
+
+    if(pistaActual === -1){
+        return;
+    }
+
+    const datos = albumes[albumDeLaPista];
+
+    /* PRIMER STOP */
+
+    if(!stopPendiente){
+
+        audio.pause();
+
+        audio.currentTime = 0;
+
+        stopPendiente = true;
+
+        tiempoActual.textContent = "00:00";
+
+        barraProgreso.value = 0;
+
+        duracionTotal.textContent =
+            formatearTiempo(audio.duration);
+
+        estado.textContent =
+            "Canción detenida: " + datos.canciones[pistaActual];
+
+        actualizarBotonesCancion();
+
+        actualizarContadoresIndividuales();
+
+        return;
+
+    }
+
+    /* SEGUNDO STOP */
+
+    audio.pause();
+
+    audio.removeAttribute("src");
+
+    audio.load();
+
+    pistaActual = -1;
+
+    stopPendiente = false;
+
+    tiempoActual.textContent = "00:00";
+
+    duracionTotal.textContent = "00:00";
+
+    barraProgreso.value = 0;
+
+    estado.textContent = "Ninguna canción seleccionada";
+
+    actualizarBotonesCancion();
+
+    actualizarContadoresIndividuales();
+
+}
+
+/* =====================================
+   ALEATORIO
+===================================== */
+
+function alternarAleatorio(){
+
+    modoAleatorio = !modoAleatorio;
+
+    const boton = document.getElementById("botonAleatorio");
+
+    boton.setAttribute("aria-pressed", String(modoAleatorio));
+
+    boton.title = modoAleatorio
+        ? "Desactivar reproducción aleatoria"
+        : "Activar reproducción aleatoria";
+
+    cancionesPendientes = [];
+
+    albumCicloAleatorio = null;
+
+    historialAleatorio = [];
+
+    posicionHistorialAleatorio = -1;
+
+}
+
+/* =====================================
+   REPETICIÓN
+===================================== */
+
+function alternarRepeticion(){
+
+    repetirAlbum = !repetirAlbum;
+
+    const boton = document.getElementById("botonRepetir");
+
+    boton.setAttribute("aria-pressed", String(repetirAlbum));
+
+    boton.title = repetirAlbum
+        ? "Desactivar repetición del álbum"
+        : "Activar repetición del álbum";
+
+}
+
+/* =====================================
+   IDENTIFICAR ÁLBUM EN REPRODUCCIÓN
+===================================== */
+
+function obtenerContexto(){
+
+    const clave =
+        pistaActual === -1 ? albumActual : albumDeLaPista;
+
+    return {
+
+        clave: clave,
+
+        datos: albumes[clave]
+
+    };
+
+}
+
+/* =====================================
+   AVANZAR EN MODO ALEATORIO
+===================================== */
+
+function avanzarAleatorio(clave, datos){
+
+    if(albumCicloAleatorio !== clave){
+
+        albumCicloAleatorio = clave;
+
+        crearCicloAleatorio(
+            datos.canciones.length,
+            pistaActual
+        );
+
+        historialAleatorio = [];
+
+        posicionHistorialAleatorio = -1;
+
+        if(pistaActual >= 0){
+
+            registrarCancionAleatoria(pistaActual);
+
+        }
+
+    }
+
+    /* AVANZAR POR EL HISTORIAL */
+
+    if(posicionHistorialAleatorio < historialAleatorio.length - 1){
+
+        posicionHistorialAleatorio++;
+
+        seleccionarDesdeControles(
+
+            function(indice){
+                seleccionarCancion(indice, clave);
+            },
+
+            historialAleatorio[posicionHistorialAleatorio]
+
+        );
+
+        return;
+
+    }
+
+    /* COMPROBAR FIN DEL CICLO */
+
+    if(cancionesPendientes.length === 0){
+
+        if(!repetirAlbum){
+            return;
+        }
+
+        crearCicloAleatorio(
+            datos.canciones.length,
+            -1
+        );
+
+        /* EVITAR REPETICIÓN INMEDIATA */
+
+        if(
+            cancionesPendientes.length > 1 &&
+            cancionesPendientes[0] === pistaActual
+        ){
+
+            [
+                cancionesPendientes[0],
+                cancionesPendientes[1]
+            ] = [
+                cancionesPendientes[1],
+                cancionesPendientes[0]
+            ];
+
+        }
+
+    }
+
+    const siguiente = cancionesPendientes.shift();
+
+    if(siguiente === undefined){
+        return;
+    }
+
+    registrarCancionAleatoria(siguiente);
+
+    seleccionarDesdeControles(
+
+        function(indice){
+            seleccionarCancion(indice, clave);
+        },
+
+        siguiente
+
+    );
+
+}
+
+/* =====================================
+   SIGUIENTE CANCIÓN
+===================================== */
+
+function siguienteCancion(){
+
+    const contexto = obtenerContexto();
+
+    const clave = contexto.clave;
+
+    const datos = contexto.datos;
+
+    if(datos.canciones.length === 0){
+        return;
+    }
+
+    if(modoAleatorio){
+
+        avanzarAleatorio(clave, datos);
+
+        return;
+
+    }
+
+    if(pistaActual === -1){
+
+        seleccionarCancion(0, clave);
+
+        return;
+
+    }
+
+    if(pistaActual < datos.canciones.length - 1){
+
+        seleccionarCancion(pistaActual + 1, clave);
+
+    }
+
+}
+
+/* =====================================
+   CANCIÓN ANTERIOR
+===================================== */
+
+function anteriorCancion(){
+
+    const contexto = obtenerContexto();
+
+    const clave = contexto.clave;
+
+    const datos = contexto.datos;
+
+    if(datos.canciones.length === 0){
+        return;
+    }
+
+    if(modoAleatorio){
+
+        if(posicionHistorialAleatorio > 0){
+
+            posicionHistorialAleatorio--;
+
+            seleccionarDesdeControles(
+
+                function(indice){
+                    seleccionarCancion(indice, clave);
+                },
+
+                historialAleatorio[posicionHistorialAleatorio]
+
+            );
+
+        }
+
+        return;
+
+    }
+
+    if(pistaActual === -1){
+
+        seleccionarCancion(0, clave);
+
+        return;
+
+    }
+
+    if(pistaActual > 0){
+
+        seleccionarCancion(pistaActual - 1, clave);
+
+    }
+
+}
+
+/* =====================================
+   REPRODUCCIÓN AUTOMÁTICA
+===================================== */
+
+audio.addEventListener("ended", function(){
+
+    const clave = albumDeLaPista;
+
+    const datos = albumes[clave];
+
+    if(
+        pistaActual < 0 ||
+        datos.canciones.length === 0
+    ){
+        return;
+    }
+
+    /* MODO ALEATORIO */
+
+    if(modoAleatorio){
+
+        avanzarAleatorio(clave, datos);
+
+        return;
+
+    }
+
+    /* MODO NORMAL */
+
+    if(pistaActual < datos.canciones.length - 1){
+
+        seleccionarCancion(pistaActual + 1, clave);
+
+        return;
+
+    }
+
+    /* REPETIR ÁLBUM */
+
+    if(repetirAlbum){
+
+        seleccionarCancion(0, clave);
+
+    }
+
+});
+
+/* =====================================
+   DURACIÓN TOTAL
+===================================== */
+
+audio.addEventListener("loadedmetadata", function(){
+
+    duracionTotal.textContent =
+        formatearTiempo(audio.duration);
+
+    if(pistaActual >= 0){
+
+        guardarDuracion(
+            albumDeLaPista,
+            pistaActual,
+            audio.duration
+        );
+
+    }
+
+});
+
+/* =====================================
+   ACTUALIZAR PROGRESO
+===================================== */
+
+audio.addEventListener("timeupdate", function(){
+
+    tiempoActual.textContent =
+        formatearTiempo(audio.currentTime);
+
+    if(
+        Number.isFinite(audio.duration) &&
+        audio.duration > 0
+    ){
+
+        barraProgreso.value =
+            100 * audio.currentTime / audio.duration;
+
+    }
+
+});
+
+/* =====================================
+   DESPLAZAMIENTO MANUAL
+===================================== */
+
+barraProgreso.addEventListener("input", function(){
+
+    if(
+        Number.isFinite(audio.duration) &&
+        audio.duration > 0
+    ){
+
+        audio.currentTime =
+            audio.duration * Number(barraProgreso.value) / 100;
+
+    }
+
+});
+
+/* =====================================
+   CONTROL DE VOLUMEN
+===================================== */
+
+audio.volume = Number(controlVolumen.value) / 100;
+
+controlVolumen.addEventListener("input", function(){
+
+    audio.volume = Number(controlVolumen.value) / 100;
+
+    audio.muted = false;
+
+    botonSilencio.textContent = "🔊";
+
+});
+
+/* =====================================
+   SILENCIAR
+===================================== */
+
+function alternarSilencio(){
+
+    audio.muted = !audio.muted;
+
+    botonSilencio.textContent =
+        audio.muted ? "🔇" : "🔊";
+
+}
+
+/* =====================================
+   ACTUALIZAR BOTONES DE LAS PISTAS
+===================================== */
+
+audio.addEventListener("play", actualizarBotonesCancion);
+
+audio.addEventListener("pause", actualizarBotonesCancion);
+
+audio.addEventListener("ended", actualizarBotonesCancion);
+
+/* =====================================
+   NORMALIZAR TEXTO
+===================================== */
+
+function normalizarTexto(texto){
+
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+}
+
+/* =====================================
+   BUSCADOR DE ÁLBUMES
+===================================== */
+
+function buscarAlbumes(){
+
+    const texto = normalizarTexto(
+        document.getElementById("buscarAlbum").value
+    );
+
+    document.querySelectorAll(".tarjeta-album").forEach(function(tarjeta){
+
+        const nombre = normalizarTexto(
+            tarjeta.querySelector("p").textContent
+        );
+
+        tarjeta.style.display =
+            nombre.includes(texto) ? "" : "none";
+
+    });
+
+}
+
+/* =====================================
+   BUSCADOR DE CANCIONES
+===================================== */
+
+function buscarCanciones(){
+
+    const texto = normalizarTexto(
+        document.getElementById("buscarCancion").value.trim()
+    );
+
+    const resultados =
+        document.getElementById("resultadosCanciones");
+
+    resultados.replaceChildren();
+
+    if(!texto){
+        return;
+    }
+
+    let numeroResultados = 0;
+
+    const fragmento = document.createDocumentFragment();
+
+    Object.entries(albumes).forEach(function(entrada){
+
+        const clave = entrada[0];
+
+        const datos = entrada[1];
+
+        datos.canciones.forEach(function(titulo, indice){
+
+            /* BUSCAR POR TÍTULO O GÉNERO */
+
+            const tituloNormalizado = normalizarTexto(titulo);
+
+            if(!tituloNormalizado.includes(texto)){
+                return;
+            }
+
+            numeroResultados++;
+
+            const resultado = document.createElement("div");
+
+            resultado.className = "resultado";
+
+            const nombre = document.createElement("strong");
+
+            nombre.textContent = "🎵 " + titulo;
+
+            const album = document.createElement("p");
+
+            album.textContent = "📀 " + datos.nombre;
+
+            const boton = document.createElement("button");
+
+            boton.type = "button";
+
+            boton.textContent = "▶ Escuchar canción";
+
+            boton.addEventListener("click", function(){
+
+                mostrarVista(clave);
+
+                seleccionarCancion(indice, clave);
+
+                resultados.replaceChildren();
+
+                document.getElementById("buscarCancion").value = "";
+
+            });
+
+            resultado.appendChild(nombre);
+
+            resultado.appendChild(album);
+
+            resultado.appendChild(boton);
+
+            fragmento.appendChild(resultado);
+
+        });
+
+    });
+
+    /* MOSTRAR NÚMERO DE RESULTADOS */
+
+    const informacion = document.createElement("div");
+
+    informacion.className = "resultado";
+
+    if(numeroResultados === 0){
+
+        informacion.textContent =
+            "No se han encontrado canciones que coincidan con la búsqueda.";
+
+    }else{
+
+        informacion.textContent =
+            "🎵 Canciones encontradas: " + numeroResultados;
+
+    }
+
+    resultados.appendChild(informacion);
+
+    resultados.appendChild(fragmento);
+
+}
+
+/* =====================================
+   KALEMBOR RADIO
+===================================== */
+
+let pistaActualRadio = null;
+
+let ultimaPistaRadio = -1;
+
+let emisionRadioActiva = false;
+
+/* LISTA DE CANCIONES PENDIENTES */
+
+let cancionesPendientesRadio = [];
+
+/* CATÁLOGO ACTUAL DE RADIO */
+
+let catalogoRadio = [];
+
+/* CONTADOR DE CANCIONES EMITIDAS */
+
+let contadorCancionesRadio = 0;
+
+/* CATÁLOGO DE RADIO */
+
+function pistasRadio(){
+
+    return Object.values(albumes).flatMap(function(datos){
+
+        return datos.canciones.map(function(titulo){
+
+            return {
+
+                titulo: titulo,
+
+                album: datos.nombre,
+
+                archivo: datos.carpeta + titulo + ".mp3"
+
+            };
+
+        });
+
+    });
+
+}
+
+/* =====================================
+   CREAR NUEVO CICLO DE KALEMBOR RADIO
+===================================== */
+
+function crearCicloRadio(){
+
+    catalogoRadio = pistasRadio();
+
+    cancionesPendientesRadio = mezclar(
+
+        Array.from(
+            {length: catalogoRadio.length},
+            function(_, indice){
+                return indice;
+            }
+        )
+
+    );
+
+    /* EVITAR REPETIR LA ÚLTIMA CANCIÓN */
+
+    if(
+        cancionesPendientesRadio.length > 1 &&
+        cancionesPendientesRadio[0] === ultimaPistaRadio
+    ){
+
+        [
+            cancionesPendientesRadio[0],
+            cancionesPendientesRadio[1]
+        ] = [
+            cancionesPendientesRadio[1],
+            cancionesPendientesRadio[0]
+        ];
+
+    }
+
+}
+
+/* =====================================
+   MOSTRAR PRÓXIMA CANCIÓN DE RADIO
+===================================== */
+
+function actualizarProximaCancionRadio(){
+
+    const elemento =
+        document.getElementById("proximaCancionRadio");
+
+    if(cancionesPendientesRadio.length === 0){
+
+        crearCicloRadio();
+
+    }
+
+    if(cancionesPendientesRadio.length === 0){
+
+        elemento.textContent =
+            "⏭ Próxima canción: no disponible";
+
+        return;
+
+    }
+
+    const indice = cancionesPendientesRadio[0];
+
+    const proxima = catalogoRadio[indice];
+
+    elemento.textContent =
+        "⏭ Próxima canción: " +
+        proxima.titulo +
+        " | 📀 " +
+        proxima.album;
+
+}
+
+/* =====================================
+   SIGUIENTE CANCIÓN DE RADIO
+===================================== */
+
+function reproducirSiguienteRadio(){
+
+    /* CREAR UN CICLO SI NO QUEDAN CANCIONES */
+
+    if(cancionesPendientesRadio.length === 0){
+
+        crearCicloRadio();
+
+    }
+
+    /* COMPROBAR QUE EXISTEN CANCIONES */
+
+    if(catalogoRadio.length === 0){
+
+        detenerRadio();
+
+        return;
+
+    }
+
+    /* EXTRAER LA SIGUIENTE CANCIÓN */
+
+    const indice = cancionesPendientesRadio.shift();
+
+    if(indice === undefined){
+
+        detenerRadio();
+
+        return;
+
+    }
+
+    ultimaPistaRadio = indice;
+
+    pistaActualRadio = catalogoRadio[indice];
+
+    audioRadio.src = pistaActualRadio.archivo;
+
+    document.getElementById("cancionRadio").textContent =
+        "🎵 " + pistaActualRadio.titulo +
+        " | 📀 " + pistaActualRadio.album;
+
+    /* ACTUALIZAR CONTADOR */
+
+    contadorCancionesRadio++;
+
+    document.getElementById("contadorRadio").textContent =
+        "🎵 Canciones emitidas: " + contadorCancionesRadio;
+
+    /* MOSTRAR PRÓXIMA CANCIÓN */
+
+    actualizarProximaCancionRadio();
+
+    audioRadio.play().then(function(){
+
+        estadoRadioActivo(true);
+
+    }).catch(function(error){
+
+        emisionRadioActiva = false;
+
+        estadoRadioActivo(
+            false,
+            "No se ha podido iniciar la emisión"
+        );
+
+        console.error(error);
+
+    });
+
+}
+
+/* =====================================
+   ESTADO DE RADIO
+===================================== */
+
+function estadoRadioActivo(activo, mensaje){
+
+    const elemento = document.getElementById("estadoRadio");
+
+    elemento.textContent =
+        mensaje || (activo ? "Emisión en directo" : "Radio detenida");
+
+    elemento.classList.toggle("radio-activa", activo);
+
+    elemento.classList.toggle("radio-detenida", !activo);
+
+}
+
+/* =====================================
+   INICIAR RADIO
+===================================== */
+
+function iniciarRadio(){
+
+    if(emisionRadioActiva && !audioRadio.paused){
+        return;
+    }
+
+    emisionRadioActiva = true;
+
+    if(!audioRadio.hasAttribute("src")){
+
+        cancionesPendientesRadio = [];
+
+        catalogoRadio = [];
+
+        ultimaPistaRadio = -1;
+
+        reproducirSiguienteRadio();
+
+        return;
+
+    }
+
+    audioRadio.play().then(function(){
+
+        estadoRadioActivo(true);
+
+    }).catch(function(error){
+
+        emisionRadioActiva = false;
+
+        estadoRadioActivo(
+            false,
+            "No se ha podido iniciar la emisión"
+        );
+
+        console.error(error);
+
+    });
+
+}
+
+/* =====================================
+   DETENER RADIO
+===================================== */
+
+function detenerRadio(){
+
+    emisionRadioActiva = false;
+
+    audioRadio.pause();
+
+    audioRadio.removeAttribute("src");
+
+    audioRadio.load();
+
+    pistaActualRadio = null;
+
+    ultimaPistaRadio = -1;
+
+    cancionesPendientesRadio = [];
+
+    catalogoRadio = [];
+
+    /* REINICIAR CONTADOR */
+
+    contadorCancionesRadio = 0;
+
+    document.getElementById("contadorRadio").textContent =
+        "🎵 Canciones emitidas: 0";
+
+    estadoRadioActivo(false);
+
+    document.getElementById("cancionRadio").textContent =
+        "Ninguna canción en emisión";
+
+    document.getElementById("proximaCancionRadio").textContent =
+        "⏭ Próxima canción: pendiente de iniciar emisión";
+
+}
+
+/* =====================================
+   REPRODUCCIÓN CONTINUA DE RADIO
+===================================== */
+
+audioRadio.addEventListener("ended", function(){
+
+    if(emisionRadioActiva){
+
+        reproducirSiguienteRadio();
+
+    }
+
+});
+
+/* =====================================
+   COORDINACIÓN DE LOS DOS REPRODUCTORES
+===================================== */
+
+audioRadio.addEventListener("play", function(){
+
+    if(!audio.paused){
+
+        audio.pause();
+
+    }
+
+});
+
+audio.addEventListener("play", function(){
+
+    if(emisionRadioActiva || !audioRadio.paused){
+
+        detenerRadio();
+
+    }
+
+});
+
+/* =====================================
+   ACTUALIZAR CONTADORES INDIVIDUALES
+===================================== */
+
+function actualizarContadoresIndividuales(){
+
+    const contadores =
+        document.querySelectorAll(".contadores-cancion");
+
+    contadores.forEach(function(contador){
+
+        const album = contador.dataset.album;
+
+        const indice = Number(contador.dataset.indice);
+
+        const mismoAlbum =
+            album === albumDeLaPista;
+
+        const mismaCancion =
+            indice === pistaActual;
+
+        const tiempo =
+            contador.querySelector(".tiempo-cancion");
+
+        const duracion =
+            contador.querySelector(".duracion-cancion");
+
+        const duracionGuardada =
+            obtenerDuracionGuardada(album, indice);
+
+        if(mismoAlbum && mismaCancion && pistaActual >= 0){
+
+            tiempo.textContent =
+                formatearTiempo(audio.currentTime);
+
+            duracion.textContent =
+                formatearTiempo(
+                    duracionGuardada ?? audio.duration
+                );
+
+        }else{
+
+            tiempo.textContent = "00:00";
+
+            duracion.textContent =
+                formatearTiempo(duracionGuardada);
+
+        }
+
+    });
+
+}
+
+/* ACTUALIZAR DURANTE LA REPRODUCCIÓN */
+
+audio.addEventListener(
+    "timeupdate",
+    actualizarContadoresIndividuales
+);
+
+
+/* ACTUALIZAR AL CARGAR UNA CANCIÓN */
+
+audio.addEventListener(
+    "loadedmetadata",
+    actualizarContadoresIndividuales
+);
+
+
+/* ACTUALIZAR AL CAMBIAR DE CANCIÓN */
+
+audio.addEventListener(
+    "play",
+    actualizarContadoresIndividuales
+);
+
+
+/* ACTUALIZAR AL DETENER */
+
+audio.addEventListener(
+    "emptied",
+    actualizarContadoresIndividuales
+);
+
+/* =====================================
+   CARGAR DURACIONES DE UN ÁLBUM
+===================================== */
+
+function cargarDuracionesAlbum(clave){
+
+    const datos = albumes[clave];
+
+    if(!datos){
+        return;
+    }
+
+    datos.canciones.forEach(function(titulo, indice){
+
+        if(obtenerDuracionGuardada(clave, indice) !== null){
+            return;
+        }
+
+        const audioTemporal = document.createElement("audio");
+
+        audioTemporal.preload = "metadata";
+
+        audioTemporal.addEventListener(
+            "loadedmetadata",
+            function(){
+
+                guardarDuracion(
+                    clave,
+                    indice,
+                    audioTemporal.duration
+                );
+
+            },
+            {once: true}
+        );
+
+        audioTemporal.src =
+            datos.carpeta + titulo + ".mp3";
+
+        audioTemporal.load();
+
+    });
+
+}
+
+/* =====================================
+   INICIALIZACIÓN
+===================================== */
+
+Object.keys(albumes).forEach(function(clave){
+
+    mostrarLista(clave);
+
+    cargarDuracionesAlbum(clave);
+
+});
+
+moverReproductor("ubicacionReproductorInicio");
+
+</script>
+
+</body>
+
+</html>
