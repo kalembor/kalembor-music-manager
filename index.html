@@ -349,6 +349,19 @@ hr {
    CRÉDITOS
 ========================================= */
 
+/* PIE DE PÁGINA GENERAL */
+
+#creditosPrimavera {
+    width: 100%;
+    max-width: 1200px;
+    margin: 35px auto 20px;
+    padding: 15px;
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
 .creditos-primavera {
     display: flex;
     justify-content: space-around;
@@ -369,15 +382,27 @@ hr {
     height: auto;
 }
 
-/* LOGOTIPOS SEGÚN LA PANTALLA */
+/* LOGOTIPOS SEGÚN EL COLOR DE LA PANTALLA */
 
-body[data-vista="inicio"] .logo-oscuro {
+/* =========================================
+   LOGOTIPOS SEGÚN EL COLOR DE CADA ÁLBUM
+========================================= */
+
+/* FONDOS CON TEXTO CLARO: LOGOTIPOS BLANCOS */
+
+body[data-vista="inicio"] .logo-oscuro,
+body[data-vista="traductor"] .logo-oscuro,
+body[data-vista="soylugar"] .logo-oscuro {
     display: none;
 }
 
-body:not([data-vista="inicio"]) .logo-claro {
+/* FONDOS CON TEXTO OSCURO: LOGOTIPOS NEGROS */
+
+body[data-vista="primavera"] .logo-claro,
+body[data-vista="corazon"] .logo-claro {
     display: none;
 }
+
 
 /* =========================================
    KALEMBOR RADIO
@@ -755,6 +780,416 @@ body:not([data-vista="inicio"]) .logo-claro {
 
 }
 
+/* =========================================
+   CABECERA KALEMBOR WEB OFICIAL
+========================================= */
+
+.cabecera-web {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.banner-web {
+    width: 100%;
+}
+
+.banner-web img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.menu-principal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background-color: #202020;
+}
+
+.menu-principal button {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 15px;
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.menu-principal button:hover {
+    background-color: #333333;
+    color: #D4AF37;
+}
+
+/* SECCIÓN ACTIVA DEL MENÚ */
+
+.menu-principal button.activo {
+    color: #29A9E0;
+    font-weight: bold;
+    border-bottom: 2px solid #29A9E0;
+}
+
+.menu-principal button.activo:hover {
+    background-color: #333333;
+    color: #29A9E0;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 700px) {
+
+    .menu-principal {
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .menu-principal button {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+}
+
+/* =========================================
+   SECCIONES DE KALEMBOR WEB OFICIAL
+========================================= */
+
+.seccion-web {
+    background-color: #FFFFFF;
+    color: #222222;
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 45px;
+    margin: 30px auto;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.seccion-web h1,
+.seccion-web h2 {
+    color: #23749A;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.seccion-web h1 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.seccion-web h2 {
+    margin-top: 30px;
+    margin-bottom: 18px;
+}
+
+.seccion-web p {
+    max-width: 900px;
+    margin: 18px auto;
+}
+
+.seccion-web ul {
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.seccion-web li {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+
+    .seccion-web {
+        width: 100%;
+        padding: 22px 16px;
+        margin: 20px auto;
+        border-radius: 8px;
+        line-height: 1.7;
+    }
+
+    .seccion-web h1 {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    .seccion-web h2 {
+        font-size: 20px;
+        margin-top: 25px;
+    }
+
+}
+
+/* =========================================
+   FORMULARIO DE CONTACTO KALEMBOR
+========================================= */
+
+.contenedor-formulario {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.contenedor-formulario iframe {
+    display: block;
+    width: 100%;
+    height: 1250px;
+    border: none;
+}
+
+@media (max-width: 700px) {
+
+    .contenedor-formulario {
+        margin: 15px auto;
+    }
+
+    .contenedor-formulario iframe {
+        height: 1400px;
+    }
+
+}
+
+/* =========================================
+   FOTOGRAFÍA INTEGRADA EN LA BIOGRAFÍA
+========================================= */
+
+.biografia-fotografia {
+    float: left;
+    width: 30%;
+    max-width: 260px;
+    margin: 5px 25px 15px 0;
+}
+
+.biografia-fotografia img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.20);
+}
+
+/* EVITAR QUE LA FOTOGRAFÍA AFECTE
+   A OTRAS SECCIONES */
+
+#biografiaWeb::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 700px) {
+
+    .biografia-fotografia {
+        float: left;
+        width: 42%;
+        max-width: 180px;
+        margin: 5px 15px 10px 0;
+    }
+
+}
+
+/* =========================================
+   MI REPERTORIO - ESTILOS MUSICALES
+========================================= */
+
+.estilos-repertorio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.tarjeta-estilo {
+    background: #F8F8F8;
+    border: 1px solid #D5D5D5;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.tarjeta-estilo h2 {
+    color: #23749A;
+    text-align: left;
+    margin-top: 0;
+}
+
+.tarjeta-estilo p {
+    margin: 12px 0;
+}
+
+.ejemplo-musical {
+    border-top: 1px solid #DDDDDD;
+    padding: 12px 0;
+}
+
+.ejemplo-musical strong {
+    display: block;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.ejemplo-musical button {
+    background: #23749A;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ejemplo-musical button:hover {
+    background: #185875;
+}
+
+@media (max-width: 700px) {
+
+    .estilos-repertorio {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .tarjeta-estilo {
+        padding: 18px;
+    }
+
+}
+
+/* =========================================
+   NOVEDADES KALEMBOR WEB OFICIAL
+========================================= */
+
+.introduccion-novedades {
+    text-align: center;
+    max-width: 850px;
+    margin: 20px auto 35px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.contenedor-novedades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+.tarjeta-novedad {
+    background-color: #F8F8F8;
+    border: 1px solid #DDDDDD;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tarjeta-novedad h2 {
+    color: #23749A;
+    font-size: 22px;
+    margin-top: 0;
+    text-align: center;
+}
+
+.tarjeta-novedad h3 {
+    color: #333333;
+    font-size: 18px;
+}
+
+.tarjeta-novedad p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.tarjeta-novedad ul {
+    padding-left: 20px;
+}
+
+.tarjeta-novedad li {
+    margin-bottom: 10px;
+}
+
+.boton-novedades {
+    display: inline-block;
+    background-color: #23749A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.boton-novedades:hover {
+    background-color: #185875;
+}
+
+/* ADAPTACIÓN A TABLETAS */
+
+@media (max-width: 950px) {
+
+    .contenedor-novedades {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 700px) {
+
+    .contenedor-novedades {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .tarjeta-novedad {
+        padding: 18px;
+    }
+
+    .tarjeta-novedad h2 {
+        font-size: 20px;
+    }
+
+    .introduccion-novedades {
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================
+   PIE DE PÁGINA OFICIAL
+========================================= */
+
+.pie-web-oficial {
+    text-align: center;
+    padding: 20px 15px;
+    margin-top: 15px;
+    color: #D4AF37;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pie-web-oficial p {
+    margin: 5px 0;
+}
+
+.pie-web-oficial button {
+    background: transparent;
+    border: none;
+    color: #29A9E0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pie-web-oficial button:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
 </style>
 
 </head>
@@ -762,22 +1197,343 @@ body:not([data-vista="inicio"]) .logo-claro {
 <body data-vista="inicio">
 
 <!-- =====================================
-     BANNER PRINCIPAL
+     ENCABEZADO KALEMBOR WEB OFICIAL
 ===================================== -->
 
-<button
-    id="bannerInicio"
-    type="button"
-    onclick="mostrarInicio()"
-    title="Volver a la discografía">
+<header class="cabecera-web">
 
-    <img
-        src="imagenes/Banner/Banner.png"
-        alt="Banner Kalembor">
+    <div class="banner-web">
 
-</button>
+        <img
+            src="imágenes/Banner/Banner.png"
+            alt="Kalembor - Juan Carlos Silvera Piñeiro">
 
-<h1>Kalembor Music Manager</h1>
+    </div>
+
+<nav class="menu-principal" aria-label="Navegación principal">
+
+    <button
+        type="button"
+        data-seccion="inicio"
+        onclick="mostrarInicioWeb()">
+        Inicio
+    </button>
+
+    <button
+        type="button"
+        data-seccion="discografia"
+        onclick="mostrarDiscografiaWeb()">
+        Discografía
+    </button>
+
+    <button
+        type="button"
+        data-seccion="biografia"
+        onclick="mostrarBiografiaWeb()">
+        Biografía
+    </button>
+
+    <button
+        type="button"
+        data-seccion="repertorio"
+        onclick="mostrarRepertorioWeb()">
+        Mi repertorio
+    </button>
+
+    <button
+        type="button"
+        data-seccion="novedades"
+        onclick="mostrarNovedadesWeb()">
+        Novedades
+    </button>
+
+    <button
+        type="button"
+        data-seccion="contacto"
+        onclick="mostrarContactoWeb()">
+        Contacto
+    </button>
+
+</nav>
+
+</header>
+
+<!-- =====================================
+     INICIO WEB OFICIAL
+===================================== -->
+
+<section id="inicioWeb" class="seccion-web">
+
+    <h1>Bienvenidos al universo musical de Kalembor</h1>
+
+    <p>
+        Aquí encontrarás mis canciones, mis discos y mis composiciones.
+        Un recorrido por diferentes estilos musicales, desde la rumba
+        y las sevillanas hasta los fandangos y las canciones románticas,
+        con el sentimiento y la esencia de mi tierra, El Rompido (Huelva).
+    </p>
+
+    <h2>Sobre Kalembor</h2>
+
+    <p>
+        Kalembor es el nombre artístico de Juan Carlos Silvera Piñeiro,
+        cantautor y compositor nacido en El Rompido (Huelva).
+    </p>
+
+    <p>
+        Su música nace de la inspiración, las vivencias y el sentimiento
+        por su tierra, recorriendo diferentes estilos como la rumba,
+        las sevillanas, los fandangos, los boleros y la canción romántica.
+    </p>
+
+    <h2>Mi repertorio</h2>
+
+    <p>
+        Descubre mis canciones y composiciones, un recorrido musical
+        por diferentes estilos y sentimientos.
+    </p>
+
+    <h2>Novedades</h2>
+
+    <p>
+        Aquí encontrarás información sobre mis nuevos lanzamientos,
+        próximos álbumes, canciones y proyectos musicales.
+    </p>
+
+</section>
+
+<!-- =====================================
+     BIOGRAFÍA
+===================================== -->
+
+<section id="biografiaWeb" class="seccion-web" hidden>
+
+    <h1>KALEMBOR | JUAN CARLOS SILVERA PIÑEIRO</h1>
+
+    <p>
+        Kalembor es el nombre artístico de Juan Carlos Silvera Piñeiro,
+        cantautor y compositor nacido en El Rompido, un pequeño pueblo
+        marinero de la costa de Huelva, una tierra que forma parte
+        de sus raíces y que está presente en muchas de sus canciones.
+    </p>
+
+    <p>
+        Su pasión por la música nace del deseo de contar historias,
+        expresar sentimientos y transformar las vivencias en canciones.
+        A través de sus composiciones, busca transmitir emociones y
+        conectar con quienes encuentran en la música una forma de
+        sentirse identificados.
+    </p>
+
+    <!-- FOTOGRAFÍA PRINCIPAL DE LA BIOGRAFÍA -->
+
+    <div class="biografia-fotografia">
+
+        <img
+            src="imágenes/Biografía/Foto Kalembor.jpg"
+            alt="Fotografía de Kalembor junto al mar"
+            loading="lazy">
+
+    </div>
+
+    <p>
+        Su repertorio recorre diferentes estilos musicales, entre ellos
+        la rumba, las sevillanas, los fandangos por Huelva, las plegarias
+        y las canciones románticas, siempre con una especial sensibilidad
+        hacia la música de su tierra.
+    </p>
+
+    <p>
+        Como autor, encuentra su inspiración en el amor, la amistad,
+        los recuerdos, las tradiciones y las pequeñas historias
+        de la vida cotidiana.
+    </p>
+
+    <p>
+        Cada canción representa una parte de su camino, una emoción
+        o un recuerdo convertido en música.
+    </p>
+
+    <p>
+        <strong>
+            Kalembor: canciones que nacen del sentimiento
+            y hablan directamente al corazón.
+        </strong>
+    </p>
+
+</section>
+
+<!-- =====================================
+     MI REPERTORIO
+===================================== -->
+
+<section id="repertorioWeb" class="seccion-web" hidden>
+
+    <h1>MI REPERTORIO MUSICAL</h1>
+
+    <p>
+        Mi música recorre diferentes estilos, desde las raíces
+        tradicionales de Andalucía hasta las canciones románticas,
+        las rumbas y otras composiciones llenas de sentimiento.
+    </p>
+
+    <p>
+        Te invito a descubrir algunos ejemplos de mis canciones.
+        Pulsa «Escuchar» para disfrutar de cada composición
+        en el reproductor oficial de Kalembor.
+    </p>
+
+    <div id="estilosRepertorio" class="estilos-repertorio"></div>
+
+</section>
+
+<!-- =====================================
+     NOVEDADES
+===================================== -->
+
+<section id="novedadesWeb" class="seccion-web" hidden>
+
+    <h1>NOVEDADES Y NUEVOS PROYECTOS</h1>
+
+    <p class="introduccion-novedades">
+        La música es un camino que nunca termina.
+        En este espacio compartiré mis nuevos lanzamientos,
+        los proyectos que estoy preparando y las noticias
+        relacionadas con mi actividad musical.
+    </p>
+
+    <div class="contenedor-novedades">
+
+        <!-- ÚLTIMOS LANZAMIENTOS -->
+
+        <article class="tarjeta-novedad">
+
+            <h2>🎵 Últimos lanzamientos</h2>
+
+            <p>
+                Descubre los trabajos musicales que forman parte
+                de mi discografía oficial.
+            </p>
+
+            <div class="contenido-novedad">
+
+                <h3>Mi discografía</h3>
+
+                <p>
+                    Actualmente puedes escuchar mis cuatro álbumes:
+                </p>
+
+                <ul>
+                    <li>1985 - Olor a Primavera</li>
+                    <li>1989 - Cantando al Corazón</li>
+                    <li>1994 - Traductor de Cariño</li>
+                    <li>1998 - Soy de un Lugar</li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="boton-novedades"
+                    onclick="mostrarDiscografiaWeb()">
+
+                    🎧 Escuchar mi discografía
+
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- PRÓXIMOS PROYECTOS -->
+
+        <article class="tarjeta-novedad">
+
+            <h2>🎼 Próximos proyectos</h2>
+
+            <p>
+                Continúo trabajando en nuevas composiciones
+                y proyectos musicales.
+            </p>
+
+            <div class="contenido-novedad">
+
+                <h3>La música continúa</h3>
+
+                <p>
+                    Mi intención es seguir ampliando mi discografía
+                    con nuevas canciones y álbumes.
+                </p>
+
+                <p>
+                    Aquí iré compartiendo información sobre
+                    los próximos trabajos musicales
+                    a medida que estén preparados.
+                </p>
+
+            </div>
+
+        </article>
+
+        <!-- NOTICIAS DE KALEMBOR -->
+
+        <article class="tarjeta-novedad">
+
+            <h2>📢 Noticias de Kalembor</h2>
+
+            <p>
+                Un espacio para compartir novedades,
+                información y acontecimientos relacionados
+                con mi música.
+            </p>
+
+            <div class="contenido-novedad">
+
+                <h3>Bienvenidos a Kalembor Web Oficial</h3>
+
+                <p>
+                    Este espacio reúne mi discografía,
+                    mi trayectoria musical y mis composiciones
+                    en una misma página.
+                </p>
+
+                <p>
+                    Aquí podrás conocer las novedades
+                    relacionadas con mi actividad artística.
+                </p>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     CONTACTO
+===================================== -->
+
+<section id="contactoWeb" class="seccion-web" hidden>
+
+    <h1>Contacto</h1>
+
+    <div class="contenedor-formulario">
+
+        <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLScBMWKs7OOIsLTCZXKOs8Cj31pvO2DOj9BbXJJPhXElFFgOjg/viewform?embedded=true"
+            width="100%"
+            height="1250"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Formulario de contacto de Kalembor">
+
+            Cargando formulario...
+
+        </iframe>
+
+    </div>
+
+</section>
 
 <!-- =====================================
      REPRODUCTOR PERMANENTE
@@ -900,7 +1656,7 @@ body:not([data-vista="inicio"]) .logo-claro {
                 onclick="mostrarAlbum()">
 
                 <img
-                    src="imagenes/1985 - Olor a Primavera/portada.png"
+                    src="imágenes/1985 - Olor a Primavera/portada.png"
                     alt="1985 - Olor a Primavera">
 
             </button>
@@ -919,7 +1675,7 @@ body:not([data-vista="inicio"]) .logo-claro {
                 onclick="mostrarAlbumCorazon()">
 
                 <img
-                    src="imagenes/1989 - Cantando al Corazón/portada.png"
+                    src="imágenes/1989 - Cantando al Corazón/portada.png"
                     alt="1989 - Cantando al Corazón">
 
             </button>
@@ -938,7 +1694,7 @@ body:not([data-vista="inicio"]) .logo-claro {
                 onclick="mostrarAlbumTraductor()">
 
                 <img
-                    src="imagenes/1994 - Traductor de Cariño/portada.png"
+                    src="imágenes/1994 - Traductor de Cariño/portada.png"
                     alt="1994 - Traductor de Cariño">
 
             </button>
@@ -957,7 +1713,7 @@ body:not([data-vista="inicio"]) .logo-claro {
                 onclick="mostrarAlbumSoyLugar()">
 
                 <img
-                    src="imagenes/1998 - Soy de un Lugar/portada.png"
+                    src="imágenes/1998 - Soy de un Lugar/portada.png"
                     alt="1998 - Soy de un Lugar">
 
             </button>
@@ -1001,7 +1757,7 @@ body:not([data-vista="inicio"]) .logo-claro {
     <div class="foto-radio">
 
         <img
-            src="imagenes/foto para kalembor radio/foto estudio.png"
+            src="imágenes/foto para kalembor radio/foto estudio.png"
             alt="Fotografía del estudio de grabación">
 
     </div>
@@ -1059,7 +1815,7 @@ body:not([data-vista="inicio"]) .logo-claro {
         <div class="portada-primavera">
 
             <img
-                src="imagenes/1985 - Olor a Primavera/portada.png"
+                src="imágenes/1985 - Olor a Primavera/portada.png"
                 alt="Portada de Olor a Primavera">
 
         </div>
@@ -1108,7 +1864,7 @@ body:not([data-vista="inicio"]) .logo-claro {
         <div class="portada-primavera">
 
             <img
-                src="imagenes/1989 - Cantando al Corazón/portada.png"
+                src="imágenes/1989 - Cantando al Corazón/portada.png"
                 alt="Portada de Cantando al Corazón">
 
         </div>
@@ -1186,7 +1942,7 @@ body:not([data-vista="inicio"]) .logo-claro {
         <div class="portada-primavera">
 
             <img
-                src="imagenes/1994 - Traductor de Cariño/portada.png"
+                src="imágenes/1994 - Traductor de Cariño/portada.png"
                 alt="Portada de Traductor de Cariño">
 
         </div>
@@ -1272,7 +2028,7 @@ body:not([data-vista="inicio"]) .logo-claro {
         <div class="portada-primavera">
 
             <img
-                src="imagenes/1998 - Soy de un Lugar/portada.png"
+                src="imágenes/1998 - Soy de un Lugar/portada.png"
                 alt="Portada de Soy de un Lugar">
 
         </div>
@@ -1356,12 +2112,12 @@ body:not([data-vista="inicio"]) .logo-claro {
 
             <img
                 class="logo-oscuro"
-                src="imagenes/Logotipos/SALTÉS NEGRO.png"
+                src="imágenes/Logotipos/SALTÉS NEGRO.png"
                 alt="Saltés Records">
 
             <img
                 class="logo-claro"
-                src="imagenes/Logotipos/SALTÉS BLANCO.png"
+                src="imágenes/Logotipos/SALTÉS BLANCO.png"
                 alt="Saltés Records">
 
         </div>
@@ -1372,12 +2128,12 @@ body:not([data-vista="inicio"]) .logo-claro {
 
             <img
                 class="logo-oscuro"
-                src="imagenes/Logotipos/ANSIRE NEGRO.png"
+                src="imágenes/Logotipos/ANSIRE NEGRO.png"
                 alt="Ansire Producciones">
 
             <img
                 class="logo-claro"
-                src="imagenes/Logotipos/ansire-blanco.png"
+                src="imágenes/Logotipos/ansire-blanco.png"
                 alt="Ansire Producciones">
         </div>
 
@@ -1386,7 +2142,7 @@ body:not([data-vista="inicio"]) .logo-claro {
             <p>© Juan Carlos Silvera Piñeiro</p>
 
             <img
-                src="imagenes/Logotipos/KALEMBOR.png"
+                src="imágenes/Logotipos/KALEMBOR.png"
                 alt="Kalembor">
 
         </div>
@@ -1394,6 +2150,27 @@ body:not([data-vista="inicio"]) .logo-claro {
     </div>
 
 </div>
+
+<!-- =====================================
+     PIE DE PÁGINA OFICIAL
+===================================== -->
+
+<footer class="pie-web-oficial">
+
+    <p>
+        © <span id="anioCopyright"></span>
+        Juan Carlos Silvera Piñeiro
+    </p>
+
+    <p>Kalembor Web Oficial</p>
+
+    <button
+        type="button"
+        onclick="mostrarContactoWeb()">
+        Contacto
+    </button>
+
+</footer>
 
 <!-- =====================================
      JAVASCRIPT
@@ -1680,19 +2457,39 @@ function moverReproductor(destino){
 
 function mostrarVista(clave){
 
-    const esInicio = clave === "inicio";
+    const esDiscografia = clave === "inicio";
+
+    const esAlbum = Object.prototype.hasOwnProperty.call(albumes, clave);
+
+    const mostrarMusica = esDiscografia || esAlbum;
+
+    if(mostrarMusica){
+        actualizarMenuActivo("discografia");
+    }
+
+    /* OCULTAR LAS SECCIONES INFORMATIVAS */
+
+    document.querySelectorAll(".seccion-web").forEach(function(seccion){
+
+        seccion.hidden = true;
+
+    });
+
+    /* MOSTRAR U OCULTAR DISCOGRAFÍA */
 
     document.getElementById("inicio").style.display =
-        esInicio ? "block" : "none";
+        esDiscografia ? "block" : "none";
 
     document.getElementById("panelBuscadorCanciones").style.display =
-        esInicio ? "block" : "none";
+        esDiscografia ? "block" : "none";
 
     document.getElementById("panelKalemborRadio").style.display =
-        esInicio ? "flex" : "none";
+        esDiscografia ? "flex" : "none";
 
     document.getElementById("botonDiscografia").style.display =
-        esInicio ? "none" : "inline-block";
+        esAlbum ? "inline-block" : "none";
+
+    /* MOSTRAR EL ÁLBUM SELECCIONADO */
 
     Object.entries(albumes).forEach(function(entrada){
 
@@ -1705,19 +2502,33 @@ function mostrarVista(clave){
 
     });
 
-    document.body.dataset.vista = clave;
+    /* COLORES DE CADA ÁLBUM */
 
-    if(esInicio){
+    document.body.dataset.vista =
+        esAlbum ? clave : "inicio";
 
-        moverReproductor("ubicacionReproductorInicio");
+    /* UBICACIÓN DEL REPRODUCTOR */
 
-    }else{
+    if(esAlbum){
 
         albumActual = clave;
 
         moverReproductor(albumes[clave].ubicacion);
 
+    }else{
+
+        moverReproductor("ubicacionReproductorInicio");
+
     }
+
+/* VISIBILIDAD DEL REPRODUCTOR */
+
+document.getElementById("reproductorUnico").style.display =
+    mostrarMusica ? "block" : "none";
+
+/* LOS CRÉDITOS PERMANECEN VISIBLES EN TODAS LAS SECCIONES */
+
+document.getElementById("creditosPrimavera").style.display = "block";
 
 }
 
@@ -3229,6 +4040,289 @@ function cargarDuracionesAlbum(clave){
 }
 
 /* =====================================
+   REPERTORIO MUSICAL KALEMBOR
+===================================== */
+
+const estilosMusicales = [
+
+    {
+        nombre: "🎸 Rumbas",
+        descripcion: "Ritmo, sentimiento y vivencias personales.",
+        canciones: [
+            ["traductor", 9],
+            ["traductor", 10]
+        ]
+    },
+
+    {
+        nombre: "💃 Sevillanas",
+        descripcion: "Tradición andaluza, recuerdos y emociones.",
+        canciones: [
+            ["primavera", 0],
+            ["corazon", 1]
+        ]
+    },
+
+    {
+        nombre: "🎶 Fandangos de Huelva",
+        descripcion: "Una expresión musical profundamente vinculada a mis raíces.",
+        canciones: [
+            ["primavera", 1],
+            ["soylugar", 8]
+        ]
+    },
+
+    {
+        nombre: "❤️ Canciones románticas",
+        descripcion: "Composiciones que hablan del amor y los sentimientos.",
+        canciones: [
+            ["traductor", 4],
+            ["corazon", 10]
+        ]
+    },
+
+    {
+        nombre: "🙏 Plegarias",
+        descripcion: "Canciones nacidas de la devoción y el sentimiento.",
+        canciones: [
+            ["traductor", 7],
+            ["soylugar", 1]
+        ]
+    },
+
+    {
+        nombre: "🎼 Boleros",
+        descripcion: "Melodías románticas y emociones profundas.",
+        canciones: [
+            ["traductor", 0]
+        ]
+    },
+
+    {
+        nombre: "🎸 Rock andaluz",
+        descripcion: "Una combinación de sonidos modernos y raíces andaluzas.",
+        canciones: [
+            ["corazon", 4]
+        ]
+    },
+
+    {
+        nombre: "🌙 Nanas",
+        descripcion: "Canciones llenas de ternura y sensibilidad.",
+        canciones: [
+            ["corazon", 8]
+        ]
+    },
+
+    {
+        nombre: "🎄 Villancicos",
+        descripcion: "La Navidad expresada a través de la música.",
+        canciones: [
+            ["corazon", 2],
+            ["soylugar", 10]
+        ]
+    },
+
+    {
+        nombre: "🔔 Campanilleros",
+        descripcion: "Una expresión musical vinculada a las tradiciones populares.",
+        canciones: [
+            ["traductor", 11]
+        ]
+    }
+
+];
+
+/* =====================================
+   CONSTRUIR TARJETAS DEL REPERTORIO
+===================================== */
+
+function construirRepertorio(){
+
+    const contenedor =
+        document.getElementById("estilosRepertorio");
+
+    contenedor.replaceChildren();
+
+    estilosMusicales.forEach(function(estilo){
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.className = "tarjeta-estilo";
+
+        const titulo = document.createElement("h2");
+
+        titulo.textContent = estilo.nombre;
+
+        const descripcion = document.createElement("p");
+
+        descripcion.textContent = estilo.descripcion;
+
+        tarjeta.appendChild(titulo);
+
+        tarjeta.appendChild(descripcion);
+
+        estilo.canciones.forEach(function(referencia){
+
+            const clave = referencia[0];
+
+            const indice = referencia[1];
+
+            const datos = albumes[clave];
+
+            const cancion = datos.canciones[indice];
+
+            const ejemplo = document.createElement("div");
+
+            ejemplo.className = "ejemplo-musical";
+
+            const nombre = document.createElement("strong");
+
+            nombre.textContent =
+                cancion.replace(/^\d+\s*-\s*/, "")
+                       .replace(/\s*\([^)]*\)$/, "");
+
+            const album = document.createElement("small");
+
+            album.textContent = datos.nombre;
+
+            const boton = document.createElement("button");
+
+            boton.type = "button";
+
+            boton.textContent = "▶ Escuchar";
+
+            boton.addEventListener("click", function(){
+
+                mostrarVista(clave);
+
+                seleccionarCancion(indice, clave);
+
+            });
+
+            ejemplo.appendChild(nombre);
+
+            ejemplo.appendChild(album);
+
+            ejemplo.appendChild(document.createElement("br"));
+
+            ejemplo.appendChild(boton);
+
+            tarjeta.appendChild(ejemplo);
+
+        });
+
+        contenedor.appendChild(tarjeta);
+
+    });
+
+}
+
+/* =====================================
+   NAVEGACIÓN KALEMBOR WEB OFICIAL
+===================================== */
+
+/* =====================================
+   DESTACAR SECCIÓN ACTIVA DEL MENÚ
+===================================== */
+
+function actualizarMenuActivo(seccion){
+
+    document.querySelectorAll(
+        ".menu-principal button"
+    ).forEach(function(boton){
+
+        const activo =
+            boton.dataset.seccion === seccion;
+
+        boton.classList.toggle("activo", activo);
+
+        if(activo){
+
+            boton.setAttribute("aria-current", "page");
+
+        }else{
+
+            boton.removeAttribute("aria-current");
+
+        }
+
+    });
+
+}
+
+function mostrarSeccionWeb(id){
+
+    /* OCULTAR LA PARTE MUSICAL */
+
+    mostrarVista("web");
+
+    /* MOSTRAR LA SECCIÓN SOLICITADA */
+
+    const seccion = document.getElementById(id);
+
+    if(seccion){
+
+        seccion.hidden = false;
+
+    }
+
+}
+
+function mostrarInicioWeb(){
+
+    mostrarSeccionWeb("inicioWeb");
+
+    actualizarMenuActivo("inicio");
+
+}
+
+function mostrarDiscografiaWeb(){
+
+    mostrarVista("inicio");
+
+    actualizarMenuActivo("discografia");
+
+}
+
+function mostrarBiografiaWeb(){
+
+    mostrarSeccionWeb("biografiaWeb");
+
+    actualizarMenuActivo("biografia");
+
+}
+
+function mostrarRepertorioWeb(){
+
+    mostrarSeccionWeb("repertorioWeb");
+
+    actualizarMenuActivo("repertorio");
+
+}
+
+function mostrarNovedadesWeb(){
+
+    mostrarSeccionWeb("novedadesWeb");
+
+    actualizarMenuActivo("novedades");
+
+}
+
+function mostrarContactoWeb(){
+
+    mostrarSeccionWeb("contactoWeb");
+
+    actualizarMenuActivo("contacto");
+
+}
+
+/* AÑO AUTOMÁTICO DEL PIE DE PÁGINA */
+
+document.getElementById("anioCopyright").textContent =
+    new Date().getFullYear();
+
+/* =====================================
    INICIALIZACIÓN
 ===================================== */
 
@@ -3240,7 +4334,9 @@ Object.keys(albumes).forEach(function(clave){
 
 });
 
-moverReproductor("ubicacionReproductorInicio");
+construirRepertorio();
+
+mostrarInicioWeb();
 
 </script>
 
